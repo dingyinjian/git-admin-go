@@ -76,8 +76,8 @@ func (s SysPostServiceImpl) GetSysPostById(c *gin.Context, Id int) {
 func (s SysPostServiceImpl) CreateSysPost(c *gin.Context, sysPost entity.SysPost) {
 	bool := dao.CreateSysPost(sysPost)
 	if !bool {
-		result.Failed(c, int(result.ApiCode.POSTALREADYEXISTS),
-			result.ApiCode.GetMessage(result.ApiCode.POSTALREADYEXISTS))
+		result.Failed(c, int(result.ApiCode.DEPTISDISTRIBUTE),
+			result.ApiCode.GetMessage(result.ApiCode.DEPTISDISTRIBUTE))
 		return
 	}
 	result.Success(c, true)
